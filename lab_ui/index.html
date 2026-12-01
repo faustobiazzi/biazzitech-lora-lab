@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoRA Lab</title>
+<link rel="stylesheet" href="/lab/lab.css">
+<meta name="theme-color" content="#171a21">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span id="lab-brand-name">🎨 LoRA Lab</span>
+    <span id="studio-chip" class="chip" title="A IA do Lab vem do BiazziTech AI Studio">Studio…</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-main="projects" onclick="showMain('projects')">Projetos</button>
+    <button class="tab-btn" data-main="lora" onclick="showMain('lora')">LoRA passo a passo</button>
+    <button class="mini-btn" onclick="openSettings()" title="Configurações do Lab e presets de estilo">⚙️ Configurações</button>
+  </nav>
+</header>
+
+<!-- PROJETOS -->
+<main id="main-projects" class="layout">
+  <aside class="sidebar">
+    <div class="side-head">
+      <h3>Projetos</h3>
+      <button class="mini-btn accent" onclick="newProject()">+ Novo</button>
+    </div>
+    <div id="project-list" class="project-list"></div>
+    <div class="side-foot">
+      <button class="link-btn" onclick="openFolder('data')">📂 Pasta dos projetos</button>
+    </div>
+  </aside>
+
+  <section class="content" id="project-view">
+    <div class="empty-state" id="project-empty">
+      <h2>Crie um projeto</h2>
+      <p>Um projeto junta tudo de uma história: personagens, lore, roteiros de página e os anexos fixos
+        (arquivos, pastas do PC ou do Google Drive sincronizado, repositórios do GitHub e links).
+        Tudo o que estiver fixado entra sozinho como contexto quando você conversa com a IA do projeto.</p>
+      <button class="btn accent" onclick="newProject()">+ Novo projeto</button>
+    </div>
+
+    <div id="project-body" style="display:none">
+      <div class="project-head">
+        <div>
+          <h2 id="p-title"></h2>
+          <div class="muted small" id="p-sub"></div>
+        </div>
+        <div class="context-meter" id="p-context" title="Quanto do material do projeto vai para a IA"></div>
+      </div>
+      <nav class="subtabs" id="subtabs">
+        <button data-sub="overview" class="active">Visão geral</button>
+        <button data-sub="attachments">📎 Anexos</button>
+        <button data-sub="characters">👤 Personagens</button>
+        <button data-sub="lore">📖 Lore</button>
+        <button data-sub="pages">🗒 Páginas</button>
+        <button data-sub="chat">💬 Assistente</button>
+      </nav>
+
+      <!-- visão geral -->
+      <div class="sub" id="sub-overview">
+        <div class="card form-grid">
+          <label>Nome<input id="pf-name" maxlength="80"></label>
+          <label>Palavra de ativação do estilo (LoRA)<input id="pf-style" placeholder="ex.: my_style" maxlength="40"></label>
+          <label class="wide">Sobre o projeto<textarea id="pf-desc" rows="6" placeholder="Premissa, tom, época, público, referências visuais..."></textarea></label>
+          <label class="wide">Instruções fixas para a IA<textarea id="pf-instr" rows="4" placeholder="Ex.: nunca revele quem é o traidor antes do volume 3; narração em primeira pessoa..."></textarea></label>
+          <div class="wide row">
+            <button class="btn accent" onclick="saveProject()">Salvar</button>
+            <button class="btn" onclick="showContext()">👁 Ver o contexto que vai para a IA</button>
+            <button class="btn" onclick="openFolder('project')">📂 Abrir pasta</button>
+            <span class="spacer"></span>
+            <button class="btn danger" onclick="deleteProject()">Apagar projeto</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- anexos -->
+      <div class="sub" id="sub-attachments" style="display:none">
+        <div class="card">
+          <div class="att-add">
+            <select id="att-type" onchange="attTypeChanged()">
+              <option value="file">Arquivo</option>
+              <option value="folder">Pasta do PC / Google Drive sincronizado</option>
+              <option value="github">Repositório do GitHub</option>
+              <option value="url">Link (página, Google Docs público)</option>
+            </select>
+            <input id="att-source" placeholder="">
+            <input id="att-file" type="file" multiple style="display:none" onchange="uploadFiles(this.files)">
+            <input id="att-name" placeholder="Nome (opcional)" maxlength="120">
+            <button class="btn accent" id="att-btn" onclick="addAttachment()">Anexar</button>
+          </div>
+          <div class="muted small" id="att-hint"></div>
+          <div class="drop" id="att-drop">Solte arquivos aqui para anexar ao projeto</div>
+        </div>
+        <div id="att-list" class="att-list"></div>
+      </div>
+
+      <!-- personagens -->
+      <div class="sub" id="sub-characters" style="display:none">
+        <div class="card">
+          <div class="row">
+            <button class="btn accent" onclick="editCharacter(null)">+ Nova ficha</button>
+            <span class="muted small">As fichas são as mesmas do AI Studio. Aqui você escolhe quais fazem parte deste projeto.</span>
+          </div>
+          <div id="char-form"></div>
+        </div>
+        <h4 class="section-title">Neste projeto</h4>
+        <div id="char-in" class="char-grid"></div>
+        <h4 class="section-title">Outras fichas do Studio</h4>
+        <div id="char-out" class="char-grid"></div>
+      </div>
+
+      <!-- lore e páginas usam o mesmo editor -->
+      <div class="sub doc-sub" id="sub-lore" style="display:none"></div>
+      <div class="sub doc-sub" id="sub-pages" style="display:none"></div>
+
+      <!-- assistente -->
+      <div class="sub" id="sub-chat" style="display:none">
+        <div class="chat-box">
+          <div id="chat-log" class="chat-log"></div>
+          <div class="chat-input">
+            <textarea id="chat-msg" rows="3" placeholder="Pergunte sobre o universo, peça um roteiro, revise uma cena... (Ctrl+Enter envia)"></textarea>
+            <div class="col">
+              <button class="btn accent" id="chat-send" onclick="sendChat()">Enviar</button>
+              <button class="btn small-btn" onclick="clearChat()">Limpar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- LORA -->
+<main id="main-lora" class="lora" style="display:none">
+  <ol class="stepper" id="stepper">
+    <li data-step="1" class="active">1 · Dataset</li>
+    <li data-step="2">2 · Legendas</li>
+    <li data-step="3">3 · Treinar</li>
+    <li data-step="4">4 · Usar</li>
+  </ol>
+
+  <section class="step" id="step-1">
+    <div class="card form-grid">
+      <label class="wide">Pasta com os desenhos (páginas escaneadas ou model sheets)
+        <input id="lp-input" placeholder="ex.: D:\Desenhos\Projeto\Paginas"></label>
+      <label>Tipo de LoRA
+        <select id="lp-mode" onchange="loraModeChanged()">
+          <option value="style">Estilo (o seu traço)</option>
+          <option value="character">Personagem (rosto, cabelo, roupa)</option>
+        </select></label>
+      <label>Palavra de ativação<input id="lp-trigger" value="my_style"></label>
+      <label id="lp-char-wrap" style="display:none">Ficha do personagem<select id="lp-char"></select></label>
+      <label>Tamanho
+        <select id="lp-res">
+          <option value="1024">1024 · SDXL (Animagine / Illustrious)</option>
+          <option value="512">512 · SD 1.5 (SD local do Studio em PC simples)</option>
+        </select></label>
+      <div class="wide checks">
+        <label><input type="checkbox" id="lp-panels"> Fatiar páginas em quadros</label>
+        <label><input type="checkbox" id="lp-sheets"> Separar poses do model sheet</label>
+        <label><input type="checkbox" id="lp-clean"> Limpar papel/grafite do escaneado</label>
+      </div>
+      <label class="wide">Tags extras fixas (opcional)<input id="lp-extra" placeholder="ex.: monochrome, screentone"></label>
+      <div class="wide row">
+        <button class="btn accent" onclick="startPrep()">Preparar dataset</button>
+        <span class="muted small" id="lp-venv"></span>
+      </div>
+    </div>
+    <div id="job-box"></div>
+  </section>
+
+  <section class="step" id="step-2" style="display:none">
+    <div class="card row">
+      <label>Dataset <select id="ld-select" onchange="loadDataset()"></select></label>
+      <button class="btn" onclick="openFolder('datasets')">📂 Abrir pasta</button>
+      <span class="muted small">Corrija as legendas: no estilo, descreva o que <b>não</b> é traço (pessoas, cena); no personagem, o que muda (pose, roupa, fundo).</span>
+    </div>
+    <div id="ld-grid" class="ds-grid"></div>
+  </section>
+
+  <section class="step" id="step-3" style="display:none">
+    <div class="card">
+      <h3>Treinar de graça no Google Colab (GPU T4)</h3>
+      <ol class="howto">
+        <li>Confira se a pasta <code>datasets/processed/<span class="trig-name">my_style</span></code> já subiu para o Google Drive (<code class="drive-path-hint">datasets/processed</code>).</li>
+        <li>Abra <code class="notebook-path-hint">notebooks/Treinar_LoRA_Colab.ipynb</code> pelo Google Drive no navegador e ative a <b>GPU T4</b>.</li>
+        <li>Rode as células <b>1</b>, <b>3</b> e <b>4</b>. Na célula 3, use os valores abaixo.</li>
+        <li>Em 15 a 20 minutos o <code>output/<span class="trig-name">my_style</span>.safetensors</code> desce sozinho para o PC.</li>
+      </ol>
+      <div class="form-grid">
+        <label>Dataset<select id="lt-select" onchange="updateTrainSnippet()"></select></label>
+        <label>Modelo base
+          <select id="lt-base" onchange="updateTrainSnippet()">
+            <option value="cagliostrolab/animagine-xl-3.1">Animagine XL 3.1 (SDXL)</option>
+            <option value="OnomaAIResearch/Illustrious-xl-early-release-v0">Illustrious XL (SDXL)</option>
+          </select></label>
+      </div>
+      <pre id="lt-snippet" class="snippet"></pre>
+      <div class="row">
+        <button class="btn" onclick="copyText(document.getElementById('lt-snippet').textContent)">Copiar valores</button>
+        <a class="btn" href="https://colab.research.google.com/" target="_blank" rel="noopener">Abrir o Colab</a>
+        <a class="btn" href="https://www.kaggle.com/code" target="_blank" rel="noopener">Abrir o Kaggle</a>
+      </div>
+      <p class="muted small">Mais detalhes em <code>docs/TREINAR.md</code>.</p>
+    </div>
+  </section>
+
+  <section class="step" id="step-4" style="display:none">
+    <div class="card">
+      <div class="row">
+        <h3>LoRAs treinadas (pasta output)</h3>
+        <span class="spacer"></span>
+        <button class="btn" onclick="openFolder('output')">📂 output</button>
+        <button class="btn" onclick="openFolder('loras')">📂 LoRAs do SD local</button>
+      </div>
+      <div id="lu-list"></div>
+      <p class="muted small">"Instalar" copia o arquivo para o SD local do Studio. Se escolher uma ficha, ela passa a usar a LoRA
+        (palavra de ativação e peso) nas imagens da aba <b>Imagens</b> do Studio. Lembre: LoRA SDXL só funciona em modelo SDXL; SD 1.5 só em SD 1.5.</p>
+    </div>
+  </section>
+</main>
+
+<!-- modal genérico -->
+<div id="modal" class="overlay" style="display:none" onclick="if (event.target === this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="mini-btn" onclick="closeModal()">Fechar</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="/lab/lab.js"></script>
+</body>
+</html>

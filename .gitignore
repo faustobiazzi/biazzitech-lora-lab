@@ -1,0 +1,21 @@
+# Arquivos gerados, datasets pesados e pesos treinados (ficam no Google Drive, fora do Git)
+__pycache__/
+*.py[cod]
+.venv/
+.pip_cache/
+.env
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+*.zip
+
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+output/*
+!output/.gitkeep
+
+# Projetos do LoRA Lab (lore, anexos e conversas pessoais)
+projetos/

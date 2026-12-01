@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect x="220" y="20" width="520" height="70" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="480" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2937">Onde você vai GERAR as imagens?</text>
+  <text x="480" y="74" text-anchor="middle" font-size="13" fill="#4b5563">A LoRA só funciona no mesmo tipo de modelo em que foi treinada</text>
+
+  <line x1="400" y1="92" x2="240" y2="138" stroke="#6b7280" stroke-width="2.5" marker-end="url(#s)"/>
+  <line x1="560" y1="92" x2="720" y2="138" stroke="#6b7280" stroke-width="2.5" marker-end="url(#s)"/>
+
+  <rect x="30" y="140" width="420" height="230" rx="14" fill="#ecfdf3" stroke="#1f9d55" stroke-width="2.5"/>
+  <text x="240" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">SD 1.5 — no seu PC (SD local)</text>
+  <text x="56" y="206" font-size="14" fill="#1f2937">• Preparo: --resolution 512</text>
+  <text x="56" y="232" font-size="14" fill="#1f2937">• Treino: BASE_MODEL do SD 1.5</text>
+  <text x="70" y="252" font-size="13" fill="#4b5563">(o mesmo modelo que o Studio usa para gerar)</text>
+  <text x="56" y="280" font-size="14" fill="#1f2937">• Roda no Vulkan de PC simples (GPU 4 GB)</text>
+  <text x="56" y="306" font-size="14" fill="#1f2937">• Funciona offline depois de pronta</text>
+  <text x="56" y="340" font-size="13" fill="#4b5563">Qualidade menor, mas é sua e é de graça para sempre.</text>
+
+  <rect x="510" y="140" width="420" height="230" rx="14" fill="#fff7e6" stroke="#e08a00" stroke-width="2.5"/>
+  <text x="720" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#9a5b00">SDXL — pela ponte do Colab</text>
+  <text x="536" y="206" font-size="14" fill="#1f2937">• Preparo: --resolution 1024 (padrão)</text>
+  <text x="536" y="232" font-size="14" fill="#1f2937">• Treino: Animagine XL 3.1 ou Illustrious XL</text>
+  <text x="536" y="260" font-size="14" fill="#1f2937">• Gera na GPU do Colab (célula 5 do notebook)</text>
+  <text x="536" y="286" font-size="14" fill="#1f2937">• No PC de 4 GB fica muito lenta</text>
+  <text x="550" y="306" font-size="13" fill="#4b5563">(minutos por imagem)</text>
+  <text x="536" y="340" font-size="13" fill="#4b5563">Melhor traço anos 90/2000, mas precisa de internet.</text>
+</svg>

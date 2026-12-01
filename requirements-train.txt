@@ -1,0 +1,11 @@
+# Versões testadas juntas (treino SDXL e SD 1.5 + exportação kohya). O Colab já traz o torch.
+torch>=2.2.0
+torchvision>=0.17.0
+diffusers==0.43.0
+transformers>=5.24,<6
+accelerate>=1.0
+peft==0.22.0
+bitsandbytes>=0.43.1
+safetensors>=0.4.3
+Pillow>=10.2.0
+opencv-python-headless>=4.9.0

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b6fd8"/>
+    </marker>
+  </defs>
+  <text x="480" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Caminho de uma LoRA: do desenho ao Studio</text>
+
+  <!-- 1 PC -->
+  <rect x="20" y="70" width="200" height="170" rx="12" fill="#eef3fd" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="120" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">1. Seu PC</text>
+  <text x="120" y="126" text-anchor="middle" font-size="13" fill="#374151">Preparar_Dataset_Local.bat</text>
+  <text x="120" y="148" text-anchor="middle" font-size="13" fill="#374151">recorta, limpa, redimensiona</text>
+  <text x="120" y="170" text-anchor="middle" font-size="13" fill="#374151">e escreve as legendas .txt</text>
+  <text x="120" y="204" text-anchor="middle" font-size="12" fill="#6b7280">pasta: datasets/processed</text>
+  <text x="120" y="222" text-anchor="middle" font-size="12" fill="#6b7280">datasets\processed\</text>
+
+  <!-- 2 Drive -->
+  <rect x="260" y="70" width="190" height="170" rx="12" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+  <text x="355" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">2. Google Drive</text>
+  <text x="355" y="126" text-anchor="middle" font-size="13" fill="#374151">sincroniza sozinho</text>
+  <text x="355" y="148" text-anchor="middle" font-size="13" fill="#374151">PC ⇄ nuvem</text>
+  <text x="355" y="204" text-anchor="middle" font-size="12" fill="#6b7280">/MyDrive/lora_my_style</text>
+
+  <!-- 3 Colab -->
+  <rect x="490" y="70" width="200" height="170" rx="12" fill="#fff7e6" stroke="#e08a00" stroke-width="2"/>
+  <text x="590" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">3. Colab / Kaggle</text>
+  <text x="590" y="126" text-anchor="middle" font-size="13" fill="#374151">GPU grátis (T4 16 GB)</text>
+  <text x="590" y="148" text-anchor="middle" font-size="13" fill="#374151">train_lora.py</text>
+  <text x="590" y="170" text-anchor="middle" font-size="13" fill="#374151">salva output\*.safetensors</text>
+  <text x="590" y="204" text-anchor="middle" font-size="12" fill="#6b7280">e volta pelo Drive</text>
+
+  <!-- 4 Studio -->
+  <rect x="730" y="70" width="210" height="170" rx="12" fill="#ecfdf3" stroke="#1f9d55" stroke-width="2"/>
+  <text x="835" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">4. BiazziTech AI Studio</text>
+  <text x="835" y="126" text-anchor="middle" font-size="13" fill="#374151">SD 1.5: SD local (Vulkan)</text>
+  <text x="835" y="148" text-anchor="middle" font-size="13" fill="#374151">SDXL: ponte do Colab</text>
+  <text x="835" y="170" text-anchor="middle" font-size="13" fill="#374151">aba Imagens + ficha</text>
+  <text x="835" y="204" text-anchor="middle" font-size="12" fill="#6b7280">~/.biazzitech/sdlocal/</text>
+  <text x="835" y="222" text-anchor="middle" font-size="12" fill="#6b7280">models/loras</text>
+
+  <line x1="222" y1="155" x2="256" y2="155" stroke="#3b6fd8" stroke-width="3" marker-end="url(#seta)"/>
+  <line x1="452" y1="155" x2="486" y2="155" stroke="#3b6fd8" stroke-width="3" marker-end="url(#seta)"/>
+  <line x1="692" y1="155" x2="726" y2="155" stroke="#3b6fd8" stroke-width="3" marker-end="url(#seta)"/>
+
+  <text x="480" y="290" text-anchor="middle" font-size="14" fill="#374151">Nada pesado fica no disco C: — o ambiente Python, o dataset e as LoRAs ficam na pasta do Drive.</text>
+</svg>

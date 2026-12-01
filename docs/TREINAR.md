@@ -31,8 +31,13 @@ Uma LoRA **só funciona no mesmo tipo de modelo em que foi treinada**. Decida pr
 |---|---|---|---|
 | **Google Colab** (recomendado) | grátis | já integrado: lê e grava direto no seu Google Drive; notebook pronto | a GPU T4 nem sempre está disponível; a sessão cai se ficar ociosa ou passar do tempo permitido |
 | **Kaggle** | grátis | cota semanal de GPU (cerca de 30 h), costuma ser mais estável que o Colab | precisa verificar a conta por telefone para liberar GPU e internet; não lê o seu Drive (você sobe os arquivos) |
-| **Seu PC** | — | — | **não serve para treinar**: uma GPU de 4 GB (como a T400) não aguenta o treino. O PC só prepara as imagens e gera com a LoRA pronta |
+| **Seu PC (GPU NVIDIA CUDA, 8–16+ GB VRAM)** | grátis | tudo offline e sem limite de sessão | exige placa NVIDIA com CUDA (`requirements-train.txt` + PyTorch CUDA); GPUs de 4 GB (como a T400) ou sem CUDA (AMD/Intel/Vulkan) não aguentam o treino |
+| **Seu PC (sem CUDA / GPU 4 GB)** | — | — | **não serve para treinar**: o PC só prepara as imagens e gera com a LoRA pronta (SD 1.5 no SD local via Vulkan) |
 | **Pagas** (Civitai, RunPod e parecidos) | pago por uso | GPU forte na hora, sem fila | custam dinheiro; no Civitai, o dataset fica na plataforma deles |
+
+> **CUDA vs. Vulkan / SD local:**
+> - **Para treinar (`train_lora.py`):** é obrigatório usar **GPU NVIDIA com CUDA** (localmente no seu PC ou na nuvem pelo **Google Colab / Kaggle T4**). O script para se não detectar CUDA.
+> - **Para gerar imagens (SD local / Vulkan):** o `stable-diffusion.cpp` do BiazziTech AI Studio roda em **Vulkan** (funciona até em GPUs simples/integradas), mas serve **apenas para inferência (gerar imagens)** — ele não treina LoRAs. Treine a LoRA SD 1.5 em CUDA (Colab/Kaggle ou PC NVIDIA) e depois use o `.safetensors` pronto no SD local (Vulkan).
 
 Os limites do Colab e do Kaggle mudam com o tempo. Se o Colab disser que não há GPU, tente mais tarde ou use o Kaggle (seção 6).
 
